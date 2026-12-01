@@ -240,13 +240,13 @@ function updateCart() {
                     <div class="cart-item-actions">
 
                         <button
-                            onclick="changeQty(${cartItemId}, inc)"
+                            onclick="changeQty(${cartItemId}, 'inc')"
                         >
                             +
                         </button>
 
                         <button
-                            onclick="changeQty(${cartItemId}, dec)"
+                            onclick="changeQty(${cartItemId}, 'dec')"
                         >
                             -
                         </button>
