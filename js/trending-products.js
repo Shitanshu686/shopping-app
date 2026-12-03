@@ -1,3 +1,23 @@
+function resolveLocalShopEaseImage(rawImg, productName) {
+  const n = String(productName || "").trim().toLowerCase();
+  const r = String(rawImg || "").trim();
+  const rLower = r.toLowerCase();
+  const overrides = {
+    "apple ipad air m3": "images/ipad-air.jpg",
+    "ipad-air.jpg": "images/ipad-air.jpg",
+    "stainless steel kadai": "images/stainless kadhai.jpg",
+    "/uploads/products/1c295fcc-67f5-47b2-801d-f5a7e5be60d3.jpg": "images/stainless kadhai.jpg",
+    "modern comfort sofa": "images/comfort sofa.jpg",
+    "/uploads/products/70fd1fbb-091b-4c64-a7b2-9e4c944cf699.jpg": "images/comfort sofa.jpg"
+  };
+  if (overrides[n]) return overrides[n];
+  if (overrides[rLower]) return overrides[rLower];
+  if (!r) return "images/logo.png";
+  if (r.startsWith("/uploads/")) return "http://localhost:8080" + r;
+  if (!r.startsWith("images/") && !r.startsWith("http")) return "images/" + r;
+  return r;
+}
+
 /* =========================================================
    SHOP EASE - DYNAMIC REAL TRENDING PRODUCTS
    Only displays products bought by users. No dummy data.
@@ -97,13 +117,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     function renderTrendingProducts(products, sales) {
         container.innerHTML = products.map(product => {
             const soldCount = sales[product.id] || 1;
-            const imgSrc = product.imageUrl || product.image || "images/placeholder.png";
+            const imgSrc = resolveLocalShopEaseImage(product.imageUrl || product.image, product.name);
 
             return `
                 <div class="trending-card">
                     <div class="trending-img-wrapper">
                         <span class="trending-tag">🔥 Trending</span>
-                        <img src="${imgSrc}" alt="${product.name}" onerror="this.src='images/placeholder.png'">
+                        <img src="${imgSrc}" alt="${product.name}" onerror="this.src='images/logo.png'">
                     </div>
                     <div class="trending-info">
                         <h4>${product.name}</h4>

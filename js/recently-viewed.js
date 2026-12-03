@@ -1,3 +1,23 @@
+function resolveLocalShopEaseImage(rawImg, productName) {
+  const n = String(productName || "").trim().toLowerCase();
+  const r = String(rawImg || "").trim();
+  const rLower = r.toLowerCase();
+  const overrides = {
+    "apple ipad air m3": "images/ipad-air.jpg",
+    "ipad-air.jpg": "images/ipad-air.jpg",
+    "stainless steel kadai": "images/stainless kadhai.jpg",
+    "/uploads/products/1c295fcc-67f5-47b2-801d-f5a7e5be60d3.jpg": "images/stainless kadhai.jpg",
+    "modern comfort sofa": "images/comfort sofa.jpg",
+    "/uploads/products/70fd1fbb-091b-4c64-a7b2-9e4c944cf699.jpg": "images/comfort sofa.jpg"
+  };
+  if (overrides[n]) return overrides[n];
+  if (overrides[rLower]) return overrides[rLower];
+  if (!r) return "images/logo.png";
+  if (r.startsWith("/uploads/")) return "http://localhost:8080" + r;
+  if (!r.startsWith("images/") && !r.startsWith("http")) return "images/" + r;
+  return r;
+}
+
 /* =========================================================
    SHOP EASE - 100% REAL BROWSING HISTORY TRACKER
    - Robust single-price parser (no double-price concatenation)
@@ -7,7 +27,7 @@
 const RECENTLY_VIEWED_KEY = "shopease_recently_viewed";
 
 function resolveProductImage(rawImage) {
-    if (!rawImage) return "images/placeholder.png";
+    if (!rawImage) return "images/logo.png";
     if (typeof rawImage === "string" && rawImage.startsWith("/uploads/")) {
         return "http://localhost:8080" + rawImage;
     }
@@ -118,7 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return `
                 <div class="recent-card">
                     <div class="recent-img-wrapper">
-                        <img src="${imgSrc}" alt="${item.name || 'Product'}" onerror="this.onerror=null;this.src='images/placeholder.png';">
+                        <img src="${imgSrc}" alt="${item.name || 'Product'}" onerror="this.onerror=null;this.src='images/logo.png';">
                     </div>
                     <div class="recent-info">
                         <span class="recent-category">${item.category || 'Catalog'}</span>

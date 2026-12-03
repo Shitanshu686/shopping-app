@@ -1,3 +1,23 @@
+function resolveLocalShopEaseImage(rawImg, productName) {
+  const n = String(productName || "").trim().toLowerCase();
+  const r = String(rawImg || "").trim();
+  const rLower = r.toLowerCase();
+  const overrides = {
+    "apple ipad air m3": "images/ipad-air.jpg",
+    "ipad-air.jpg": "images/ipad-air.jpg",
+    "stainless steel kadai": "images/stainless kadhai.jpg",
+    "/uploads/products/1c295fcc-67f5-47b2-801d-f5a7e5be60d3.jpg": "images/stainless kadhai.jpg",
+    "modern comfort sofa": "images/comfort sofa.jpg",
+    "/uploads/products/70fd1fbb-091b-4c64-a7b2-9e4c944cf699.jpg": "images/comfort sofa.jpg"
+  };
+  if (overrides[n]) return overrides[n];
+  if (overrides[rLower]) return overrides[rLower];
+  if (!r) return "images/logo.png";
+  if (r.startsWith("/uploads/")) return "http://localhost:8080" + r;
+  if (!r.startsWith("images/") && !r.startsWith("http")) return "images/" + r;
+  return r;
+}
+
 // ======================
 // PRODUCT DETAILS PAGE
 // ======================
@@ -36,7 +56,7 @@ function renderProductDetails(product) {
     // Collect images array or fallback to single image
     const images = (product.images && Array.isArray(product.images) && product.images.length > 0)
         ? product.images
-        : [product.image || "images/placeholder.png"];
+        : [product.image || "images/logo.png"];
 
     const primaryImage = images[0];
     const container = document.getElementById("productDetails");
@@ -48,14 +68,14 @@ function renderProductDetails(product) {
             <div class="product-gallery__thumbnails" id="galleryThumbnails">
                 ${images.map((imgUrl, index) => `
                     <div class="product-gallery__thumb ${index === 0 ? 'active' : ''}" data-src="${imgUrl}">
-                        <img src="${imgUrl}" alt="${product.name} thumbnail${index + 1}" onerror="this.src='images/placeholder.png'">
+                        <img src="${imgUrl}" alt="${product.name} thumbnail${index + 1}" onerror="this.src='images/logo.png'">
                     </div>
                 `).join('')}
             </div>
 
             <!-- Main Stage with Inner Smooth Zoom -->
             <div class="product-gallery__stage" id="galleryStage">
-                <img id="activeGalleryImage" src="${primaryImage}" alt="${product.name}" class="product-gallery__main-img" onerror="this.src='images/placeholder.png'">
+                <img id="activeGalleryImage" src="${primaryImage}" alt="${product.name}" class="product-gallery__main-img" onerror="this.src='images/logo.png'">
                 
                 <button type="button" class="product-gallery__expand-btn" id="expandLightboxBtn" title="Enlarge image">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

@@ -41,10 +41,20 @@ document.addEventListener("DOMContentLoaded", async () => {
         renderEmpty("Unable to load new arrivals at this time.");
     }
 
-    function resolveProductImage(rawImage) {
-        if (!rawImage) return "images/placeholder.png";
+    function resolveProductImage(rawImage, productName) {
+        const nameKey = String(productName || "").trim().toLowerCase();
+        const localMap = {
+            "apple ipad air m3": "images/ipad-air.jpg",
+            "stainless steel kadai": "images/stainless kadhai.jpg",
+            "modern comfort sofa": "images/comfort sofa.jpg"
+        };
+        if (localMap[nameKey]) return localMap[nameKey];
+        if (!rawImage) return "images/logo.png";
         if (typeof rawImage === "string" && rawImage.startsWith("/uploads/")) {
             return "http://localhost:8080" + rawImage;
+        }
+        if (typeof rawImage === "string" && !rawImage.startsWith("images/") && !rawImage.startsWith("http")) {
+            return "images/" + rawImage;
         }
         return rawImage;
     }
@@ -62,14 +72,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     function renderCards(products) {
         container.innerHTML = products.map(product => {
             const rawImg = product.image || product.imageUrl;
-            const imgSrc = resolveProductImage(rawImg);
+            const imgSrc = resolveProductImage(rawImg, product.name);
             const categoryName = product.category?.name || product.category || "Catalog";
 
             return `
                 <div class="new-arrival-card">
                     <div class="new-arrival-img-wrapper">
                         <span class="new-arrival-pill">✨ Just In</span>
-                        <img src="${imgSrc}" alt="${product.name}" onerror="this.onerror=null;this.src='images/placeholder.png';">
+                        <img src="${imgSrc}" alt="${product.name}" onerror="this.onerror=null;this.src='images/logo.png';">
                     </div>
                     <div class="new-arrival-info">
                         <span class="new-arrival-category">${categoryName}</span>

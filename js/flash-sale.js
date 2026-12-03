@@ -1,3 +1,23 @@
+function resolveLocalShopEaseImage(rawImg, productName) {
+  const n = String(productName || "").trim().toLowerCase();
+  const r = String(rawImg || "").trim();
+  const rLower = r.toLowerCase();
+  const overrides = {
+    "apple ipad air m3": "images/ipad-air.jpg",
+    "ipad-air.jpg": "images/ipad-air.jpg",
+    "stainless steel kadai": "images/stainless kadhai.jpg",
+    "/uploads/products/1c295fcc-67f5-47b2-801d-f5a7e5be60d3.jpg": "images/stainless kadhai.jpg",
+    "modern comfort sofa": "images/comfort sofa.jpg",
+    "/uploads/products/70fd1fbb-091b-4c64-a7b2-9e4c944cf699.jpg": "images/comfort sofa.jpg"
+  };
+  if (overrides[n]) return overrides[n];
+  if (overrides[rLower]) return overrides[rLower];
+  if (!r) return "images/logo.png";
+  if (r.startsWith("/uploads/")) return "http://localhost:8080" + r;
+  if (!r.startsWith("images/") && !r.startsWith("http")) return "images/" + r;
+  return r;
+}
+
 /* =========================================================
    SHOP EASE - FLASH SALE
    Uses REAL product data from backend
@@ -69,9 +89,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         products.forEach(product => {
 
-            const image = product.image.startsWith("/uploads/")
-                ? "http://localhost:8080" + product.image
-                : product.image;
+            const image = resolveLocalShopEaseImage(product.image, product.name);
 
             const card = document.createElement("article");
 

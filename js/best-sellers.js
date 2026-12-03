@@ -1,3 +1,23 @@
+function resolveLocalShopEaseImage(rawImg, productName) {
+  const n = String(productName || "").trim().toLowerCase();
+  const r = String(rawImg || "").trim();
+  const rLower = r.toLowerCase();
+  const overrides = {
+    "apple ipad air m3": "images/ipad-air.jpg",
+    "ipad-air.jpg": "images/ipad-air.jpg",
+    "stainless steel kadai": "images/stainless kadhai.jpg",
+    "/uploads/products/1c295fcc-67f5-47b2-801d-f5a7e5be60d3.jpg": "images/stainless kadhai.jpg",
+    "modern comfort sofa": "images/comfort sofa.jpg",
+    "/uploads/products/70fd1fbb-091b-4c64-a7b2-9e4c944cf699.jpg": "images/comfort sofa.jpg"
+  };
+  if (overrides[n]) return overrides[n];
+  if (overrides[rLower]) return overrides[rLower];
+  if (!r) return "images/logo.png";
+  if (r.startsWith("/uploads/")) return "http://localhost:8080" + r;
+  if (!r.startsWith("images/") && !r.startsWith("http")) return "images/" + r;
+  return r;
+}
+
 /* =========================================================
    SHOP EASE - DYNAMIC REAL BEST SELLERS
    Ranks products strictly by cumulative sales volume.
@@ -96,14 +116,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     function renderBestSellerCards(products, volumeMap) {
         container.innerHTML = products.map((product, index) => {
             const soldTotal = volumeMap[product.id] || 1;
-            const imgSrc = product.imageUrl || product.image || "images/placeholder.png";
+            const imgSrc = resolveLocalShopEaseImage(product.imageUrl || product.image, product.name);
             const rankBadge = `#${index + 1} Best Seller`;
 
             return `
                 <div class="bestseller-card">
                     <div class="bestseller-img-wrapper">
                         <span class="bestseller-rank-tag">🏆 ${rankBadge}</span>
-                        <img src="${imgSrc}" alt="${product.name}" onerror="this.src='images/placeholder.png'">
+                        <img src="${imgSrc}" alt="${product.name}" onerror="this.src='images/logo.png'">
                     </div>
                     <div class="bestseller-info">
                         <h4>${product.name}</h4>
