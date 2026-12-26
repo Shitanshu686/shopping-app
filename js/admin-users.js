@@ -365,11 +365,25 @@ function initializeAdminUsers() {
 initializeAdminUsers();
 
 async function changeUserRole(userId, currentRole) {
+    const allowedRoles = ["USER", "ADMIN", "SELLER"];
+    const inputRole = prompt(
+        `Enter new role for user #${userId} (USER, ADMIN, SELLER). Current: ${currentRole}`,
+        currentRole === "USER" ? "SELLER" : "USER"
+    );
 
-    const newRole =
-        currentRole === "USER"
-            ? "ADMIN"
-            : "USER";
+    if (!inputRole) {
+        return;
+    }
+
+    const newRole = inputRole.trim().toUpperCase();
+    if (!allowedRoles.includes(newRole)) {
+        showUserMessage("Invalid role. Use USER, ADMIN, or SELLER.");
+        return;
+    }
+
+    if (newRole === currentRole) {
+        return;
+    }
 
     const confirmed =
         confirm(

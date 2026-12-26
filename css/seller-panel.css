@@ -1,0 +1,246 @@
+:root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --green-bg: #dcfce7;
+    --green-ink: #15803d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.seller-header, header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 24px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.seller-header img, header img {
+    height: 44px;
+    width: auto;
+    display: block;
+}
+
+.seller-container, main {
+    max-width: 1120px;
+    margin: 24px auto;
+    padding: 0 20px;
+}
+
+.seller-stats, .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 16px 0 24px;
+}
+
+.stat-card, .seller-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+
+.badge-seller, .role-seller, .user-role.seller {
+    display: inline-block;
+    background: var(--green-bg);
+    color: var(--green-ink);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+button, .btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+footer {
+    margin-top: 48px;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 32px 24px;
+}
+
+footer a { color: #cbd5e1; text-decoration: none; }
+footer a:hover { color: #ffffff; text-decoration: underline; }
+
+footer input[type="email"] {
+    max-width: 340px;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #ffffff;
+}
+
+/* SELLER-DASHBOARD-LAYOUT */
+.seller-topbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.seller-topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.seller-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.seller-logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.seller-brand h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.seller-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.seller-nav a {
+    color: #1d4ed8;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.seller-nav a:hover {
+    background: #eff6ff;
+}
+
+.seller-logout-btn {
+    background: #0f172a;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.seller-logout-btn:hover {
+    background: #1e293b;
+}
+
+.seller-main {
+    max-width: 1140px;
+    margin: 28px auto;
+    padding: 0 24px;
+}
+
+.seller-hero {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.seller-hero h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    color: #0f172a;
+}
+
+#sellerIdentity {
+    margin: 0;
+    color: #334155;
+    font-size: 15px;
+}
+
+.seller-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.seller-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.seller-card span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.seller-card strong {
+    font-size: 24px;
+    color: #0f172a;
+}
+
+.seller-panel-note {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    border-radius: 14px;
+    padding: 18px 22px;
+}
+
+.role-badge-seller,
+.badge-seller,
+.user-role.seller {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Hide stray top-left app grid icon if injected by shared style.css */
+body > .app-switcher:first-child,
+body > .grid-toggle:first-child {
+    display: none;
+}

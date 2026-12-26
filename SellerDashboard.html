@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase Seller Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/seller-panel.css">
+</head>
+<body>
+    <header class="seller-topbar">
+        <div class="seller-topbar-inner">
+            <div class="seller-brand">
+                <img src="images/logo.png" alt="ShopEase Logo" class="seller-logo">
+                <h1>ShopEase Seller</h1>
+            </div>
+            <nav class="seller-nav">
+                <a href="Shopping.html">Storefront</a>
+                <button type="button" id="sellerLogoutBtn" class="seller-logout-btn">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="seller-main">
+        <section class="seller-hero">
+            <h2>Seller Dashboard</h2>
+            <p id="sellerIdentity">Checking session...</p>
+        </section>
+
+        <section class="seller-stats">
+            <div class="seller-card">
+                <span>My Products</span>
+                <strong id="sellerProductCount">0</strong>
+            </div>
+            <div class="seller-card">
+                <span>Active Orders</span>
+                <strong id="sellerOrderCount">0</strong>
+            </div>
+            <div class="seller-card">
+                <span>Status</span>
+                <strong id="sellerAccessStatus">Pending Backend Scope</strong>
+            </div>
+        </section>
+
+        <section class="seller-panel-note">
+            <p>Catalog and order isolation will connect once dedicated seller endpoints and ownership checks are enabled.</p>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/footer-loader.js"></script>
+    <script src="js/seller-dashboard.js"></script>
+</body>
+</html>

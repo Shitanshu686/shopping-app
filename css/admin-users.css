@@ -409,3 +409,13 @@ header {
 .delete-user-button:active {
     transform: scale(0.97);
 }
+.user-role.seller {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}

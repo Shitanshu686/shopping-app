@@ -119,6 +119,19 @@ if (token && userData) {
 
     }
 
+    // SELLER PANEL
+    const sellerPanelButton = document.getElementById("sellerPanelButton");
+    if (sellerPanelButton) {
+        if (user.role === "SELLER") {
+            sellerPanelButton.style.display = "block";
+            sellerPanelButton.addEventListener("click", function () {
+                window.location.href = "SellerDashboard.html";
+            });
+        } else {
+            sellerPanelButton.style.display = "none";
+        }
+    }
+
 
     // ======================
     // MY ORDERS
