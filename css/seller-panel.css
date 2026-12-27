@@ -244,3 +244,512 @@ body > .app-switcher:first-child,
 body > .grid-toggle:first-child {
     display: none;
 }
+
+/* Seller CRUD panel (scoped) */
+#sellerCrudSection {
+    max-width: 1120px;
+    margin: 20px auto;
+    padding: 22px 24px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    box-sizing: border-box;
+}
+#sellerCrudSection h2 {
+    margin: 18px 0 12px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+#sellerCrudSection h2:first-child {
+    margin-top: 0;
+}
+.seller-product-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    align-items: center;
+}
+.seller-product-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    font-size: 0.94rem;
+    color: #0f172a;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    box-sizing: border-box;
+}
+#sellerAddBtn {
+    padding: 10px 18px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: #0f172a;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+}
+#sellerFeedback {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.seller-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+.seller-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+.seller-table th,
+.seller-table td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+.seller-delete-btn {
+    padding: 6px 12px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: #dc2626;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* Keep fixed/sticky topbar from covering cards & hero */
+:root {
+    --seller-topbar-h: 84px;
+}
+
+.seller-topbar {
+    z-index: 1000;
+}
+
+.seller-main {
+    padding-top: calc(var(--seller-topbar-h) + 20px);
+}
+
+/* Scoped CRUD panel so header/footer/stats stay untouched */
+#sellerCrudSection {
+    max-width: 1120px;
+    margin: 20px auto 32px;
+    padding: 22px 24px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    box-sizing: border-box;
+}
+
+#sellerCrudSection h2 {
+    margin: 18px 0 12px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+#sellerCrudSection h2:first-child {
+    margin-top: 0;
+}
+
+#sellerCrudSection .seller-product-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    align-items: center;
+}
+
+#sellerCrudSection .seller-product-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    font-size: 0.94rem;
+    color: #0f172a;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    box-sizing: border-box;
+}
+
+#sellerCrudSection #sellerAddBtn {
+    padding: 10px 18px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: #0f172a;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+#sellerCrudSection #sellerFeedback {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+#sellerCrudSection .seller-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+#sellerCrudSection .seller-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+#sellerCrudSection .seller-table th,
+#sellerCrudSection .seller-table td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#sellerCrudSection .seller-delete-btn {
+    padding: 6px 12px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: #dc2626;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* Align seller CRUD sections with dashboard cards */
+.seller-main {
+    padding-top: 24px !important;
+}
+
+.seller-panel-section {
+    grid-column: 1 / -1;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 20px 0 !important;
+    padding: 22px 24px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    box-sizing: border-box;
+}
+
+/* Restore clean topbar alignment without stretching or clipping */
+.seller-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.seller-topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.seller-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.seller-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+}
+
+.seller-nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.seller-main {
+    padding-top: 20px !important;
+}
+
+/* === ShopEase Seller Panel Wide & Modern Polish === */
+.seller-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+
+.seller-topbar-inner {
+    width: 100% !important;
+    max-width: 1440px !important;
+    margin: 0 auto !important;
+    padding: 14px 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 24px;
+    box-sizing: border-box;
+}
+
+.seller-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px;
+    margin-right: auto !important;
+}
+
+.seller-logo {
+    height: 40px;
+    width: auto;
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 4px 8px;
+    object-fit: contain;
+}
+
+.seller-brand h1,
+.seller-brand span {
+    color: #f8fafc !important;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.seller-nav {
+    display: flex !important;
+    align-items: center !important;
+    gap: 18px;
+    margin-left: auto !important;
+}
+
+.seller-nav a {
+    color: #e2e8f0 !important;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 9px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.seller-nav a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff !important;
+}
+
+.seller-logout-btn {
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 10px 18px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.seller-logout-btn:hover {
+    background: #dc2626 !important;
+    transform: translateY(-1px);
+}
+
+/* Wider dashboard container */
+.seller-main,
+.seller-container,
+.seller-dashboard-wrap {
+    width: 100% !important;
+    max-width: 1440px !important;
+    margin: 0 auto !important;
+    padding: 28px 36px 48px !important;
+    box-sizing: border-box;
+}
+
+/* Centered, stylish section headings */
+.seller-main h1,
+.seller-main h2,
+.seller-panel-section h2,
+.seller-panel-section h3,
+#sellerCrudSection h2,
+#sellerCrudSection h3 {
+    text-align: center !important;
+    font-size: clamp(1.35rem, 2vw, 1.8rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em;
+    color: #0f172a !important;
+    margin: 0 auto 20px !important;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.seller-panel-section h2::after,
+.seller-panel-section h3::after {
+    content: "";
+    display: block;
+    width: 68px;
+    height: 4px;
+    margin: 10px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2563eb, #06b6d4);
+}
+
+/* Elevated, wider cards & CRUD sections */
+.seller-panel-section,
+.seller-card,
+.seller-stats-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+}
+
+.seller-panel-section {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 18px !important;
+    padding: 28px 32px !important;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06) !important;
+}
+
+.seller-product-form input,
+.seller-product-form select,
+.seller-product-form textarea {
+    border-radius: 10px !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 11px 14px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.seller-product-form input:focus,
+.seller-product-form select:focus,
+.seller-product-form textarea:focus {
+    outline: none;
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+}
+
+.seller-table thead th {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+}
+
+@media (max-width: 768px) {
+    .seller-topbar-inner,
+    .seller-main {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .seller-panel-section {
+        padding: 20px 16px !important;
+    }
+}
+
+/* === ShopEase Seller Panel Footer Grid Polish === */
+footer,
+.site-footer,
+.seller-footer {
+    width: 100% !important;
+    background: linear-gradient(180deg, #0f172a 0%, #090d16 100%) !important;
+    color: #e2e8f0 !important;
+    padding: 44px 36px 28px !important;
+    margin-top: 48px !important;
+    box-sizing: border-box;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+footer .footer-grid,
+footer .footer-inner,
+footer .footer-container,
+.site-footer .footer-content,
+.seller-footer-inner {
+    max-width: 1440px !important;
+    margin: 0 auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)) !important;
+    gap: 28px 36px !important;
+    align-items: start !important;
+}
+
+footer ul,
+footer nav,
+.footer-links,
+.footer-col ul {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 10px 0 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+footer a {
+    color: #cbd5e1 !important;
+    text-decoration: none !important;
+    font-size: 0.92rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+footer a:hover {
+    color: #38bdf8 !important;
+    transform: translateX(2px);
+}
+
+footer h3,
+footer h4 {
+    color: #ffffff !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    margin: 0 0 10px !important;
+    text-align: left !important;
+}
+
+footer input[type="email"] {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border: 1px solid #334155 !important;
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+}
+
+footer .footer-bottom,
+footer .copyright {
+    max-width: 1440px !important;
+    margin: 28px auto 0 !important;
+    padding-top: 18px !important;
+    border-top: 1px solid rgba(148, 163, 184, 0.2) !important;
+    text-align: center !important;
+    color: #94a3b8 !important;
+    font-size: 0.88rem;
+}
+
+@media (max-width: 768px) {
+    footer,
+    .site-footer,
+    .seller-footer {
+        padding: 32px 18px 22px !important;
+    }
+}

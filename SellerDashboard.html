@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ShopEase Seller Panel</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/seller-panel.css">
+    <link rel="stylesheet" href="css/seller-panel.css?v=1798352747501">
 </head>
 <body>
     <header class="seller-topbar">
@@ -45,12 +45,50 @@
         <section class="seller-panel-note">
             <p>Catalog and order isolation will connect once dedicated seller endpoints and ownership checks are enabled.</p>
         </section>
+    
+        <section class="seller-panel-section">
+            <h2>Add Product</h2>
+            <form id="sellerProductForm" class="seller-product-form">
+                <input type="text" id="prodName" placeholder="Product Name *" required>
+                <input type="text" id="prodBrand" placeholder="Brand">
+                <input type="text" id="prodCategory" placeholder="Category">
+                <input type="number" id="prodPrice" step="0.01" min="0" placeholder="Price *" required>
+                <input type="number" id="prodStock" min="0" placeholder="Stock" value="10">
+                <input type="text" id="prodImage" placeholder="Image URL (optional)">
+                <input type="text" id="prodDescription" placeholder="Short Description">
+                <button type="submit" id="sellerAddBtn">Add Product</button>
+            </form>
+            <p id="sellerFeedback" role="status"></p>
+        </section>
+
+        <section class="seller-panel-section">
+            <h2>My Products</h2>
+            <div class="seller-table-wrap">
+                <table class="seller-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sellerProductsBody">
+                        <tr><td colspan="6">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
     </main>
 
     <div id="footer-container"></div>
 
     <script src="js/api.js"></script>
     <script src="js/footer-loader.js"></script>
-    <script src="js/seller-dashboard.js"></script>
+    <script src="js/seller-layout-offset.js"></script>
+    <script src="js/seller-dashboard.js?v=1798352747501"></script>
 </body>
 </html>
